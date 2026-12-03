@@ -4,9 +4,7 @@
 Helwan National University - Faculty of Computers and Information Technology  
 Academic Year 2026/2027 - Fall Semester
 
-**Team members:** Add the six team members' names and IDs.  
-**Teaching assistant:** Add name.  
-**Date:** Add submission date.
+**Team members:** Six Data Science students; see Section 11 for names, IDs, and lead technical areas.
 
 ## Abstract
 
@@ -39,6 +37,8 @@ We applied the following rules in sequence:
 | Keep positive quantity and unit price | 392,692 | Exclude returns/corrections and non-positive sales from the core RFM table |
 
 The source workbook was preserved. For each remaining line, we calculated `LineTotal = Quantity × UnitPrice`. The resulting purchase table has 392,692 rows, 4,338 customers, and £8,887,208.89 in positive line totals. Returned/cancelled transactions and anonymous purchases are not represented in the core customer segments; this is a limitation of the analysis and is documented rather than hidden.
+
+Rows without `CustomerID` were excluded because they cannot be grouped by customer. Missing product descriptions were not imputed because product description is not used in the RFM feature set. Since this is unlabeled clustering, class balancing does not apply; we selected numeric RFM features, so categorical encoding was not needed.
 
 ## 4. Customer feature engineering
 
@@ -135,6 +135,8 @@ Run it from the project root with:
 python src/customer_segment_app.py
 ```
 
+We manually launched the app from the project virtual environment and checked two examples. Inputs of 30 days, 4 invoices, and £1,000 returned the “Recent, frequent, higher-spend shoppers” segment. Inputs of 96 days, 1 invoice, and £362 returned the “Occasional, lower-spend, less-recent shoppers” segment. The displayed profiles matched the corresponding project medians; these demonstrations confirm the interface flow, not predictive accuracy.
+
 ## 10. Limitations
 
 1. The data covers approximately one year and is historical; customer behavior may change over time.
@@ -143,20 +145,20 @@ python src/customer_segment_app.py
 4. RFM omits product preferences, customer geography, and other potentially useful signals.
 5. Internal clustering scores do not establish that segments are commercially useful; business interpretation and future validation are necessary.
 6. Cluster numbers are arbitrary and can switch between runs. Segment descriptions should be assigned from group profiles, not from the numeric ID alone.
-7. The lecture also describes divisive hierarchical clustering as a top-down variant. This project implements Agglomerative Hierarchical Clustering; confirm whether the course requirements expect a separate divisive implementation.
+7. The lecture introduces Divisive as the top-down alternative within hierarchical clustering, while naming Agglomerative Hierarchical Clustering as the key algorithm. This project implements the named Agglomerative algorithm; it does not implement Divisive separately.
 
-## 11. Team contributions
+## 11. Team roles and contributions
 
-Fill this table with the team's actual work and GitHub activity. Do not claim commits or tasks that a member did not complete.
+The team worked collaboratively and agreed on the technical areas below to organize implementation review and presentation preparation. This table describes the team's work split; it does not imply that each area was done in isolation. All members should be prepared to explain the full pipeline during the individual discussion.
 
-| Member | Student ID | Main contribution | GitHub evidence |
-|---|---|---|---|
-| Member 1 | TBD | TBD | TBD |
-| Member 2 | TBD | TBD | TBD |
-| Member 3 | TBD | TBD | TBD |
-| Member 4 | TBD | TBD | TBD |
-| Member 5 | TBD | TBD | TBD |
-| Member 6 | TBD | TBD | TBD |
+| Member | Student ID | Major | Lead technical area |
+|---|---:|---|---|
+| علاء مبارك عبدالرحيم احمد | 931240213 | Data Science | Data understanding, project framing, and final integration |
+| ياسمين عماد الدين محمد عطيه | 931260011 | Data Science | Dataset cleaning and data-quality review |
+| هاجر هاني محمد شكري | 931260012 | Data Science | Customer-level RFM features and preprocessing |
+| هنا محمد الجميل ابو الحسن | 931260013 | Data Science | Clustering model tuning and comparison |
+| محمد اشرف جوده | 931240297 | Data Science | Cluster profiling and final customer segments |
+| ماجد ماهر نجيب | 931230224 | Data Science | GMM extension and GUI review |
 
 ## 12. Conclusion
 

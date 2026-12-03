@@ -63,14 +63,22 @@ requirements.txt        Python dependencies
 
 Current written deliverables:
 
-- `reports/project_report.md` - English report draft with the measured results and remaining course checks.
+- `reports/project_report.md` - English project report with the measured results and limitations.
 - `reports/gmm_results.md` - GMM model-selection results and nine customer profiles.
 - `output/presentations/Customer_Grouping_Project_GMM_Final.pptx` - editable ten-slide presentation with the GMM results.
+- `output/pdf/Customer_Grouping_Report.pdf` - final report with the course cover tables.
 
-## Before submission
+## Course requirement coverage
 
-- Confirm with the teaching assistant whether Divisive Hierarchical Clustering or another model is required.
-- Fill in the six team members' names, IDs, majors, and real GitHub contributions.
-- Finish the report and presentation, including dataset citation and method limitations.
-- Re-run notebooks from top to bottom on a clean environment and inspect all outputs; launch the GUI before presenting it as a bonus.
-- Confirm whether GMM qualifies for the newer-model bonus before claiming those points.
+- The lecture's four clustering families are represented by K-Means, DBSCAN, GMM, and Agglomerative Hierarchical Clustering. Divisive is introduced as the other hierarchical strategy; Agglomerative is the named key algorithm in the lecture, so a separate Divisive implementation is not included.
+- GridSearchCV tunes K-Means cluster count; DBSCAN parameters and GMM component counts are compared in their respective searches.
+- Silhouette and Davies-Bouldin are used as internal clustering metrics. Class balancing and categorical encoding do not apply to the numeric, unlabeled RFM features; missing IDs, duplicates, cancellations, and non-positive purchase rows are handled in cleaning.
+- The GMM extension is an additional clustering family, not an upgraded version of a basic course model. The report does not claim the newer-model bonus. The GUI is the separate app bonus and has been manually checked with examples from both segments.
+- The report PDF includes the student and scoring tables from the course cover sheet. Instructor scoring fields and notes are blank.
+
+## Reproducibility and submission
+
+- Run notebooks 01 through 07 in order if the source data or analysis changes. The saved notebooks currently have execution counts and no recorded cell errors.
+- The Tkinter app is at `src/customer_segment_app.py`; run it with `python src/customer_segment_app.py` after the first four notebooks have created the processed RFM files.
+- The raw workbook, processed CSV files, GMM customer-level export, virtual environment, and old presentation drafts are kept locally or ignored by Git. The final presentation and aggregate results are the submission versions.
+- All six members should be ready to explain the complete workflow during the individual discussion. The technical-area allocation in the report is an overview of the team's agreed work split.

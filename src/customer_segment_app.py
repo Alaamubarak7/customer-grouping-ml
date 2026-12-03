@@ -153,13 +153,15 @@ def main():
             messagebox.showerror("Check the RFM values", str(error))
             return
 
+        frequency_display = f"{profile['Frequency']:.0f}"
+        invoice_label = "invoice" if frequency_display == "1" else "invoices"
         result_title.configure(text=name, fg=COLORS["teal"] if "higher-spend" in name else COLORS["purple"])
         profile_text.configure(
             text=(
                 "Typical customer in this group (median): "
                 f"{profile['Recency']:.0f} days since purchase, "
-                f"{profile['Frequency']:.0f} invoices, "
-                f"£{profile['Monetary']:,.2f} spending."
+                f"{frequency_display} {invoice_label}, "
+                f"£{profile['Monetary']:,.2f} spent."
             )
         )
 
