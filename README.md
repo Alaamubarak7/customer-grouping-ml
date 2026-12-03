@@ -8,7 +8,7 @@ Can we find useful customer groups from purchase recency, invoice frequency, and
 
 ## Dataset
 
-We use the UCI Online Retail transaction dataset. The downloaded workbook is stored locally at `data/raw/Online Retail.xlsx`; it is intentionally excluded from Git because it is a large source file. See the [UCI dataset page](https://archive.ics.uci.edu/dataset/352/online-retail) for the dataset description and citation.
+We use the UCI Online Retail transaction dataset. The source workbook is included at `data/raw/Online Retail.xlsx` so a fresh clone can run the notebooks. UCI lists it under the Creative Commons Attribution 4.0 International (CC BY 4.0) license; the required attribution and DOI are recorded in [`data/raw/DATASET_CITATION.md`](data/raw/DATASET_CITATION.md). The workbook is about 23.7 MB, below GitHub's per-file upload limit. See the [UCI dataset page](https://archive.ics.uci.edu/dataset/352/online-retail).
 
 ## Run the notebooks
 
@@ -53,7 +53,7 @@ These are descriptive summaries of the observed 2010-2011 purchase history. They
 
 ```text
 data/
-  raw/                 local source workbook (ignored by Git)
+  raw/                 UCI source workbook and attribution (tracked by Git)
   processed/           generated intermediate and result CSV files (ignored by Git)
 notebooks/             ordered analysis notebooks
 reports/               project report draft and figures
@@ -67,6 +67,8 @@ Current written deliverables:
 - `reports/gmm_results.md` - GMM model-selection results and nine customer profiles.
 - `output/presentations/Customer_Grouping_Project_GMM_Final.pptx` - editable ten-slide presentation with the GMM results.
 - `output/pdf/Customer_Grouping_Report.pdf` - final report with the course cover tables.
+- `output/pdf/Customer_Grouping_Team_Study_Guide_AR.pdf` - Arabic project overview, six technical sections, and viva questions.
+- `output/pdf/Customer_Grouping_Leader_Guide_AR.pdf` - Arabic leader briefing with the project sequence, evidence, and discussion plan.
 
 ## Balanced team work split
 
@@ -91,5 +93,5 @@ The workload is divided across core data, feature, model, and application tasks.
 
 - Run notebooks 01 through 07 in order if the source data or analysis changes. The saved notebooks currently have execution counts and no recorded cell errors.
 - The Tkinter app is at `src/customer_segment_app.py`; run it with `python src/customer_segment_app.py` after the first four notebooks have created the processed RFM files.
-- The raw workbook, processed CSV files, GMM customer-level export, virtual environment, and old presentation drafts are kept locally or ignored by Git. The final presentation and aggregate results are the submission versions.
+- The raw workbook and its attribution are included in Git. Processed CSV files, the row-level GMM export, virtual environment, and old presentation drafts stay local or ignored because the notebooks recreate derived data; the final presentation and aggregate report files are the submission versions.
 - All six members should be ready to explain the complete workflow during the individual discussion. The technical-area allocation in the report is an overview of the team's agreed work split.
