@@ -147,23 +147,21 @@ We manually launched the app from the project virtual environment and checked tw
 6. Cluster numbers are arbitrary and can switch between runs. Segment descriptions should be assigned from group profiles, not from the numeric ID alone.
 7. The lecture introduces Divisive as the top-down alternative within hierarchical clustering, while naming Agglomerative Hierarchical Clustering as the key algorithm. This project implements the named Agglomerative algorithm; it does not implement Divisive separately.
 
-## 11. Team roles and contributions
+## 11. Team work split and individual discussion
 
-The team worked collaboratively and agreed on the technical areas below to organize implementation review and presentation preparation. This table describes the team's work split; it does not imply that each area was done in isolation. All members should be prepared to explain the full pipeline during the individual discussion.
+The technical work is divided into six connected packages with a clear output and discussion focus for each member. Each member should prepare and explain their assigned package; the report, presentation, and final review are shared by the whole team.
 
-| Member | Student ID | Major | Lead technical area |
+| Member | Student ID | Assigned technical work | Output and individual discussion focus |
 |---|---:|---|---|
-| علاء مبارك عبدالرحيم احمد | 931240213 | Data Science | Data understanding, project framing, and final integration |
-| ياسمين عماد الدين محمد عطيه | 931260011 | Data Science | Dataset cleaning and data-quality review |
-| هاجر هاني محمد شكري | 931260012 | Data Science | Customer-level RFM features and preprocessing |
-| هنا محمد الجميل ابو الحسن | 931260013 | Data Science | Clustering model tuning and comparison |
-| محمد اشرف جوده | 931240297 | Data Science | Cluster profiling and final customer segments |
-| ماجد ماهر نجيب | 931230224 | Data Science | GMM extension and GUI review |
+| علاء مبارك عبدالرحيم احمد | 931240213 | Data understanding (Notebook 01), final segment naming/export (Notebook 07), and end-to-end output/reproducibility check | Dataset structure and limitations; how the final labels are assigned and how to verify the saved outputs |
+| ياسمين عماد الدين محمد عطيه | 931260011 | Transaction cleaning (Notebook 02) and data-quality checks | Missing customer IDs, duplicates, cancellations, non-positive rows, and the row counts after each cleaning step |
+| هاجر هاني محمد شكري | 931260012 | Customer RFM features (Notebook 03) and preprocessing/scaling (Notebook 04) | Recency, Frequency, Monetary definitions, reference date, log1p transformation, and StandardScaler |
+| هنا محمد الجميل ابو الحسن | 931260013 | K-Means tuning, GridSearchCV, Elbow analysis (Notebook 05), and K-Means cluster profiling (Notebook 06) | Why K=2 was selected; how the primary clusters differ in their original RFM values |
+| محمد اشرف جوده | 931240297 | DBSCAN and Agglomerative comparisons (Notebook 05) | Parameter choices, cluster sizes, Silhouette/DBI results, and why a high score alone did not make DBSCAN the primary model |
+| ماجد ماهر نجيب | 931230224 | GMM component search and probability outputs; Tkinter demo app | BIC/AIC selection, soft membership probabilities, the app flow, and its two manual examples |
+
+The packages are balanced around comparable effort: data understanding is paired with final export and output validation; cleaning includes data-quality checks; RFM creation is paired with preprocessing; and each model package includes tuning or evaluation plus a clear oral explanation. Everyone should still understand the full pipeline and jointly review the report and presentation. Each member should run or review their assigned outputs before presenting that work as their contribution.
 
 ## 12. Conclusion
 
 The project converted 541,909 retail transaction rows into 4,338 customer-level RFM records and compared four clustering approaches. K-Means with two clusters is the primary choice for broad customer grouping because it yields two interpretable segments with substantial membership and better separation scores than GMM. GMM adds a more detailed nine-profile view selected by BIC. DBSCAN has stronger internal scores for one setting, but its resulting group sizes are not suitable for the same broad use. The segment descriptions can guide future marketing tests, but their impact must be measured separately.
-
-## Appendix: Reproducibility
-
-Run the notebooks in order from `01_understand_data.ipynb` through `07_finalize_segments.ipynb`. The environment dependencies are listed in `requirements.txt`; generated data files are stored under `data/processed/` and excluded from Git.

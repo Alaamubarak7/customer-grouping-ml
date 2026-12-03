@@ -68,6 +68,17 @@ Current written deliverables:
 - `output/presentations/Customer_Grouping_Project_GMM_Final.pptx` - editable ten-slide presentation with the GMM results.
 - `output/pdf/Customer_Grouping_Report.pdf` - final report with the course cover tables.
 
+## Balanced team work split
+
+- Alaa: understand the dataset (Notebook 01), finalize segment names and exports (Notebook 07), and check end-to-end output reproducibility.
+- Yasmin: clean the transaction data and verify each cleaning decision and row count (Notebook 02).
+- Hager: build customer RFM features and prepare them with log transformation and scaling (Notebooks 03-04).
+- Hana: tune K-Means with GridSearchCV, review the Elbow results, profile its clusters (Notebooks 05-06), and explain why K=2 is primary.
+- Mohamed Ashraf: compare DBSCAN and Agglomerative settings, cluster sizes, and evaluation results.
+- Maged: run the GMM component search, check its probability outputs, and demonstrate the Tkinter app with both customer segments.
+
+The workload is divided across core data, feature, model, and application tasks. Everyone reviews the report and presentation and should be ready to explain the full project.
+
 ## Course requirement coverage
 
 - The lecture's four clustering families are represented by K-Means, DBSCAN, GMM, and Agglomerative Hierarchical Clustering. Divisive is introduced as the other hierarchical strategy; Agglomerative is the named key algorithm in the lecture, so a separate Divisive implementation is not included.
