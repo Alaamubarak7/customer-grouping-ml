@@ -1,0 +1,14 @@
+.venv/
+.vs/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/raw/
+data/processed/
+online+retail.zip
+.codex-presentation-build/
+output/presentations/Customer_Grouping_Project.pptx
+output/presentations/Customer_Grouping_Project_v2.pptx
+output/presentations/Customer_Grouping_Project_v3.pptx
+output/presentations/Customer_Grouping_Project_v3_final.pptx
+reports/model_extension/customer_groups_gmm.csv
